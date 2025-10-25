@@ -1,0 +1,16 @@
+{
+    "name": "cassandra-source",
+    "config": {
+      "connector.class": "com.datamountaineer.streamreactor.connect.cassandra.source.CassandraSourceConnector",
+      "tasks.max": "1",
+      "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+      "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+      "connect.cassandra.contact.points": "cassandra",
+      "connect.cassandra.port": "9042",
+      "connect.cassandra.key.space": "demo",
+      "connect.cassandra.table.whitelist": "users",
+      "topic.prefix": "cassandra-",
+      "poll.interval.ms": "1000"
+    }
+  }
+  

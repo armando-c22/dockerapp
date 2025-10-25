@@ -1,0 +1,39 @@
+Levantar servicios:
+
+    docker-compose up -d
+
+Validar servicios desplegados:
+
+    docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+
+Conectividad de puertos:
+
+    nc -vz 127.0.0.1 9092      
+    nc -vz 127.0.0.1 2181      
+    nc -vz 127.0.0.1 27017    
+
+-------------------------------------
+
+
+Ejecutar script demo:
+
+# Insertar un registro
+    python3 kafka_test.py
+
+# Escuchar desde Kafka - Envio a MongoDB
+    python3 kafka_to_mongo.py
+
+----------------------------
+
+Mongosh:
+
+docker exec -it mongo_pipeline mongosh
+
+show databases
+
+use demo_db
+
+show collections
+
+db.messages.find().pretty()
+
